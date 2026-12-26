@@ -1,0 +1,6 @@
+{
+  "appId": "com.swdp.live",
+  "appName": "SWDP LIVE",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}
