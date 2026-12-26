@@ -1,0 +1,15 @@
+{
+  "name": "swdp-live-app",
+  "version": "1.0.0",
+  "description": "SWDP Live Splash & App",
+  "scripts": {
+    "build": "echo 'Ready'"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/android": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}
