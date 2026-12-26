@@ -1,1 +1,285 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SWDP LIVE Intro</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@600;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #FFFFFF;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Reddit Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow: hidden;
+  }
+
+  .stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  /* 1. Concentric Rotating Rings (0.0s - 2.5s) */
+  .rings-wrap {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: ringsExpand 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid rgba(17, 17, 17, 0.12);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .ring svg { width: 100%; height: 100%; }
+  .ring text {
+    font-family: 'Reddit Sans', sans-serif;
+    font-weight: 800;
+    fill: #111111;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .ring-outer { width: 390px; height: 390px; animation: spinCW 12s linear infinite; }
+  .ring-outer text { font-size: 13px; }
+
+  .ring-mid { width: 280px; height: 280px; animation: spinCCW 9s linear infinite; }
+  .ring-mid text { font-size: 12px; fill: #4A3222; }
+
+  .ring-inner { width: 180px; height: 180px; animation: spinCW 7s linear infinite; }
+  .ring-inner text { font-size: 11px; }
+
+  /* 2. Center Black Circle -> Fullscreen Match-Cut (2.5s - 5.0s) */
+  .match-circle {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    background: #111111;
+    border-radius: 50%;
+    z-index: 10;
+    transform: scale(1);
+    animation: expandFull 0.9s cubic-bezier(0.76, 0, 0.24, 1) forwards 2.5s;
+  }
+
+  /* 3. White Circular Badge Frame + Logo (5.0s - 10.0s) */
+  .logo-scene {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: shiftUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards 10.0s;
+  }
+
+  .white-badge {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    background: #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: scale(0);
+    animation: badgeOpen 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards 5.0s;
+  }
+
+  /* Thin Brown Focus Ring inside Circle (7.5s) */
+  .focus-svg {
+    position: absolute;
+    inset: 6px;
+    width: calc(100% - 12px);
+    height: calc(100% - 12px);
+    transform: rotate(-90deg);
+  }
+  .focus-svg circle {
+    fill: none;
+    stroke: #4A3222;
+    stroke-width: 2.5;
+    stroke-dasharray: 560;
+    stroke-dashoffset: 560;
+    animation: drawRing 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards 7.5s;
+  }
+
+  .swdp-logo {
+    width: 125px;
+    height: auto;
+    transform: scale(0);
+    opacity: 0;
+    animation: logoPop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 5.45s;
+  }
+
+  /* Subtle Japanese Accent Pill (7.5s) */
+  .jp-pill {
+    position: absolute;
+    top: 12px;
+    right: 6px;
+    background: #111111;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 99px;
+    border: 2px solid #FFFFFF;
+    opacity: 0;
+    transform: translateY(8px) scale(0.8);
+    animation: pillIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards 7.8s;
+  }
+
+  /* 4. Typography Reveal (10.0s - 12.8s) */
+  .text-mask {
+    overflow: hidden;
+    margin-top: 22px;
+    text-align: center;
+  }
+  .brand-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 2.5px;
+    transform: translateY(110%);
+    animation: slideTextUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards 10.2s;
+  }
+
+  .sub-mask {
+    overflow: hidden;
+    margin-top: 6px;
+    text-align: center;
+  }
+  .brand-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: #D4B59E;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transform: translateY(110%);
+    animation: slideTextUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards 10.55s;
+  }
+
+  /* Replay Button (12.8s - 14.3s) */
+  .replay-btn {
+    position: fixed;
+    bottom: 28px;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 9px 18px;
+    border-radius: 99px;
+    font-family: 'Reddit Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    animation: showBtn 0.5s ease forwards 12.8s;
+  }
+
+  /* Keyframes */
+  @keyframes ringsExpand {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+  @keyframes expandFull {
+    0% { transform: scale(1); }
+    100% { transform: scale(35); }
+  }
+  @keyframes badgeOpen {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+  }
+  @keyframes logoPop {
+    0% { transform: scale(0.65); opacity: 0; }
+    65% { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes drawRing { to { stroke-dashoffset: 0; } }
+  @keyframes pillIn {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes shiftUp {
+    to { transform: translateY(-22px); }
+  }
+  @keyframes slideTextUp {
+    to { transform: translateY(0); }
+  }
+  @keyframes showBtn {
+    to { opacity: 1; pointer-events: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <!-- Concentric Rings -->
+  <div class="rings-wrap">
+    <div class="ring ring-outer">
+      <svg viewBox="0 0 200 200">
+        <defs><path id="pOuter" d="M 100,100 m -84,0 a 84,84 0 1,1 168,0 a 84,84 0 1,1 -168,0"/></defs>
+        <text><textPath href="#pOuter">PHYSICS • CHEMISTRY • BIOLOGY • RBSE • NEET •</textPath></text>
+      </svg>
+    </div>
+    <div class="ring ring-mid">
+      <svg viewBox="0 0 200 200">
+        <defs><path id="pMid" d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0"/></defs>
+        <text><textPath href="#pMid">CONCEPT • PRACTICAL • VIVA • NCERT • LIVE •</textPath></text>
+      </svg>
+    </div>
+    <div class="ring ring-inner">
+      <svg viewBox="0 0 200 200">
+        <defs><path id="pInner" d="M 100,100 m -74,0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0"/></defs>
+        <text><textPath href="#pInner">SCIENCE • LEARNING • SWDP • LIVE •</textPath></text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Match-cut Black Circle -->
+  <div class="match-circle"></div>
+
+  <!-- Logo + Text Reveal -->
+  <div class="logo-scene">
+    <div class="white-badge">
+      <svg class="focus-svg" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="89" />
+      </svg>
+      <div class="jp-pill">ラボ</div>
+      <img src="swdp-logo.png" alt="SWDP Logo" class="swdp-logo">
+    </div>
+
+    <div class="text-mask">
+      <div class="brand-title">SWDP LIVE</div>
+    </div>
+    <div class="sub-mask">
+      <div class="brand-sub">Science with Dheeraj Panchal</div>
+    </div>
+  </div>
+</div>
+
+<button class="replay-btn" onclick="location.reload()">↻ Replay Animation</button>
+
+</body>
+</html>
