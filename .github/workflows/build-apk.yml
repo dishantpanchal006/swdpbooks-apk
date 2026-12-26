@@ -26,9 +26,11 @@ jobs:
 
       - name: Install Capacitor & Add Android
         run: |
+          mkdir -p www
+          cp index.html swdp-logo.png www/
           npm install
           npx cap add android
-          npx cap copy android
+          npx cap sync android
 
       - name: Build Debug APK
         working-directory: android
